@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Eni ❤️</title>
+</head>
+
+<body style="margin:0;overflow:hidden;background:linear-gradient(135deg,#ff758c,#ffb199);font-family:Arial;text-align:center;">
+
+<!-- Muzika: Chrome neće autoplay, pa je palimo na klik -->
+<audio id="music" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div style="margin-top:40px; position:relative; z-index:2;">
+
+  <img id="pic" src="eniruza.jpeg" width="160" style="border-radius:20px">
+  <div id="imgErr" style="color:white;font-weight:bold;margin-top:10px;"></div>
+
+  <h1 style="color:white;text-shadow:0 2px 8px rgba(0,0,0,.25);">Eni, will you be my Valentine? ❤️</h1>
+
+  <button onclick="yes()" style="padding:10px 25px;font-size:18px;background:#ff4d6d;color:white;border:none;border-radius:10px;">
+    Yes 💖
+  </button>
+
+  <button id="no" onmouseover="run()" style="padding:10px 25px;font-size:18px;border:none;border-radius:10px;">
+    No 😢
+  </button>
+
+  <h2 id="msg" style="color:white;"></h2>
+</div>
+
+<script>
+/* Ako slika ne postoji / pogrešno ime, pokaži poruku */
+document.getElementById("pic").onerror = () => {
+  document.getElementById("pic").style.display = "none";
+  document.getElementById("imgErr").innerHTML =
+    "❌ Ne mogu naći sliku: provjeri da se fajl zove TAČNO <b>eniruza.jpeg</b> i da je u istom folderu kao HTML.";
+};
+
+/* YES */
+function yes(){
+  document.getElementById("msg").innerHTML="She said YES! 🎆❤️";
+
+  // Muzika kreće tek nakon klika (Chrome pravilo)
+  const music = document.getElementById("music");
+  music.play().catch(() => {
+    document.getElementById("msg").innerHTML =
+      "She said YES! 🎆❤️ (Ako se muzika ne čuje, provjeri da je fajl <b>song.mp3</b> u istom folderu.)";
+  });
+
+  fireworks();
+}
+
+/* NO bježi */
+function run(){
+  let b=document.getElementById("no");
+  b.style.position="absolute";
+  b.style.left=Math.random()*80+"vw";
+  b.style.top=Math.random()*80+"vh";
+}
+
+/* srca */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.style.position="fixed";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top="100vh";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+
+  let y=100;
+  let t=setInterval(()=>{
+    y-=1;
+    h.style.top=y+"vh";
+    if(y<-10){clearInterval(t);h.remove();}
+  },20);
+},300);
+
+/* vatromet */
+function fireworks(){
+  for(let i=0;i<120;i++){
+    let d=document.createElement("div");
+    d.style.position="fixed";
+    d.style.width="6px";
+    d.style.height="6px";
+    d.style.borderRadius="50%";
+    d.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+    let x=window.innerWidth/2;
+    let y=window.innerHeight/2;
+    let a=Math.random()*6.28;
+    let s=Math.random()*6;
+
+    document.body.appendChild(d);
+
+    let life=60;
+    let anim=setInterval(()=>{
+      life--;
+      x+=Math.cos(a)*s;
+      y+=Math.sin(a)*s;
+      d.style.left=x+"px";
+      d.style.top=y+"px";
+      d.style.opacity=life/60;
+      if(life<=0){clearInterval(anim);d.remove();}
+    },16);
+  }
+}
+</script>
+
+</body>
+</html>
